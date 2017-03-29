@@ -16,9 +16,10 @@ npm install node-autoload [--save]
 yarn add node-autoload [--save]
 ```
 
-## Roadmap
+## Roadmap (in priority order)
 1. Create lessons in wiki and create examples repositories;
-2. Comb contexts putting.
+2. Comb contexts putting;
+3. Add custom autoload patterns support;
 
 ## PS
 I'm sorry for my bad English
