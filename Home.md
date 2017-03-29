@@ -1,6 +1,6 @@
 ## About
 
-Package "node-autoload" Provides automatic loading of Node.JS modules with next features:
+Package "node-autoload" provides automatic loading of Node.JS modules with next features:
 
 1. Control under modules to automatic load;
 2. Lazy module initialization;
