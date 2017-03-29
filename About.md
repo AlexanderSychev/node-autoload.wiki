@@ -1,4 +1,4 @@
-# Memo
+## Memo
 
 Package "node-autoload" Provides automatic loading of Node.JS modules with next features:
 
@@ -7,7 +7,7 @@ Package "node-autoload" Provides automatic loading of Node.JS modules with next 
 3. Path-less modules requiring (to forget about something dirty hacks like this: https://gist.github.com/branneman/8048520);
 4. Join several autoloading context (multiple autoloaders in one app).
 
-# Installation
+## Installation
 
 Via NPM or Yarn:
 
