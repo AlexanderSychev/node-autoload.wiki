@@ -91,6 +91,9 @@ module.exports = MyModule;
 ```
 
 ```typescript
+// In TypeScript you should import type definitions for modules.
+// If they are use only just types, TypeScript compiler remove them.
+
 import {IContext} from 'node-autoload';
 import {IMyOtherModule} from '../IMyOtherModule';
 
