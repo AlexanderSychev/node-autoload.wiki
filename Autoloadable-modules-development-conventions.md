@@ -1,6 +1,6 @@
 This conventions are need to correct work of package. It's a simple standard to succesfull usage of autoload.
 
-## 1. Names of module files must follow the pattern "<basename>.auto.(js|json|node)".
+## 1. Names of module files must follow the pattern "basename.auto.(js|json|node)".
 
 Package use special Glob pattern to find autoloadable modules in directory. If module name isn't follow this.pattern, it will node be automaticaly loaded.
 
