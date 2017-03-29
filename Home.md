@@ -1,4 +1,4 @@
-## Memo
+## About
 
 Package "node-autoload" Provides automatic loading of Node.JS modules with next features:
 
