@@ -72,22 +72,23 @@ exports.bootstrap = function(context) {
 // You can also return instance of class "Module" of package
 const {Module} = require('node-autoload');
 
-const MyModule = new Module(function(context) {
-    const MyOtherModule = context.getModule('MyOtherModule');
-    const toExport = {};
+module.exports = new Module(
+    'MyModule',  // Module identifier (required)
+    function(context) { // Module bootstrap function (required)
+        const MyOtherModule = context.getModule('MyOtherModule');
+        const toExport = {};
 
-    toExport.getWithOther = function() {
-        let result = {};
-        result.data = 'data';
-        result.other = MyOtherModule.getOther();
-        return result;
-    };
+        toExport.getWithOther = function() {
+            let result = {};
+            result.data = 'data';
+            result.other = MyOtherModule.getOther();
+            return result;
+        };
 
-    return toExport; // This will be returned by "context.getModule('MyModule');
-});
-MyModule.id = 'MyModule';
-
-module.exports = MyModule;
+        return toExport; // This will be returned by "context.getModule('MyModule');
+    },
+    true // Is module bootstraps lazy, on first "context.getModule" call (optional, equals "false" by default)
+);
 ```
 
 ```typescript
@@ -125,4 +126,20 @@ function bootstrap(context: IContext): IMyModuleExports {
 }
 
 export {id, bootstrap};
+```
+
+## 4. Autoloadable modules with lazy bootstrap must export boolean field "lazy" with value "true"
+
+By default all bootstrapable modules execute immediatly. But if you export boolean field `lazy` with value `true`, module will be executed on first call of `context.getModule`.
+
+Example:
+```javascript
+
+exports.id = 'MyModule';
+
+exports.lazy = true;
+
+exports.bootstrap = function(context) {
+    console.log('This message will be shown on first "context.getModule" call');
+};
 ```
