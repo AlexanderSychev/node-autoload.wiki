@@ -30,7 +30,7 @@ module.exports = {
 
 ```typescript
 // TypeScript provides ES6 modules signature
-const id: string = 'MySuperModule`;
+const id: string = 'MySuperModule';
 export {id};
 ```
 
